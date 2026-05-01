@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青蛙电脑 | Qingwa Computer - 专业电脑销售与服务</title>
+<meta name="description" content="青蛙电脑，专业电脑销售、配件、维修服务。优质货源，专业咨询，微信在线客服。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='[w3.org](http://www.w3.org/2000/svg)' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐸</text></svg>">
+<link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap)" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #00c851;
+  --primary-dark: #00a040;
+  --primary-deeper: #007a30;
+  --primary-light: #e8fff2;
+  --accent: #00e676;
+  --dark: #0a0f0a;
+  --dark-2: #111811;
+  --dark-3: #1a221a;
+  --dark-4: #222d22;
+  --surface: #1e271e;
+  --surface-2: #243024;
+  --border: rgba(0,200,81,0.15);
+  --border-2: rgba(255,255,255,0.08);
+  --text: #f0f4f0;
+  --text-2: #9ab09a;
+  --text-3: #6a8a6a;
+  --red: #ff4444;
+  --red-bg: rgba(255,68,68,0.1);
+  --orange: #ff8c00;
+  --yellow: #ffd700;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.6);
+  --glow: 0 0 30px rgba(0,200,81,0.2);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark-2); }
+::-webkit-scrollbar-thumb { background: var(--primary-dark); border-radius: 3px; }
+
+/* ===== 导航栏 ===== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 40px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10,15,10,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.navbar.scrolled {
+  background: rgba(10,15,10,0.98);
+  box-shadow: var(--shadow);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+}
+.nav-logo-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 0 20px rgba(0,200,81,0.3);
+  transition: transform 0.2s;
+}
+.nav-logo:hover .nav-logo-icon { transform: scale(1.05); }
+.nav-logo-text { line-height: 1.2; }
+.nav-logo-name {
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-logo-sub { font-size: 11px; color: var(--text-3); letter-spacing: 1px; }
+.nav-center { display: flex; gap: 32px; }
+.nav-link {
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+  border-radius: 1px;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link:hover::after { transform: scaleX(1); }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.nav-wechat-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(0,200,81,0.3);
+}
+.nav-wechat-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 25px rgba(0,200,81,0.5);
+}
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 40px 80px;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0,200,81,0.08) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,230,118,0.05) 0%, transparent 60%),
+              linear-gradient(180deg, var(--dark) 0%, var(--dark-2) 100%);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,200,81,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,81,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+.hero-content {
+  position: relative;
+  text-align: center;
+  max-width: 800px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,200,81,0.1);
+  border: 1px solid rgba(0,200,81,0.3);
+  color: var(--primary);
+  padding: 8px 18px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 28px;
+  animation: fadeInDown 0.6s ease;
+}
+.hero-badge-dot {
+  width: 8px; height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.hero-title {
+  font-size: clamp(42px, 7vw, 80px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+.hero-title-main {
+  display: block;
+  background: linear-gradient(135deg, #ffffff 0%, #c8ffc8 50%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-title-sub {
+  display: block;
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 400;
+  color: var(--text-2);
+  margin-top: 8px;
+}
+.hero-desc {
+  font-size: 17px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.6s ease 0.3s both;
+  margin-bottom: 60px;
+}
+.btn-hero-primary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #000;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 8px 30px rgba(0,200,81,0.4);
+}
+.btn-hero-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,200,81,0.6);
+}
+.btn-hero-secondary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  border: 1px solid var(--border-2);
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-hero-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(0,200,81,0.3);
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.6s ease 0.4s both;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  display: block;
+}
+.hero-stat-label { font-size: 13px; color: var(--text-3); margin-top: 4px; }
+
+/* ===== 特色功能区 ===== */
+.features {
+  padding: 80px 40px;
+  background: var(--dark-2);
+}
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-tag {
+  display: inline-block;
+  background: rgba(0,200,81,0.1);
+  color: var(--primary);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.section-desc { font-size: 16px; color: var(--text-2); max-width: 500px; margin: 0 auto; line-height: 1.7; }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  padding: 32px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,200,81,0.05) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.feature-card:hover { border-color: rgba(0,200,81,0.3); transform: translateY(-4px); box-shadow: var(--glow); }
+.feature-card:hover::before { opacity: 1; }
+.feature-icon {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, rgba(0,200,81,0.2), rgba(0,200,81,0.05));
+  border: 1px solid rgba(0,200,81,0.2);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+.feature-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.feature-desc { font-size: 14px; color: var(--text-2); line-height: 1.7; }
+
+/* ===== 商品区 ===== */
+.products-section {
+  padding: 80px 40px;
+  background: var(--dark);
+}
+.products-container { max-width: 1400px; margin: 0 auto; }
+
+/* 工具栏 */
+.products-toolbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.search-wrapper {
+  flex: 1;
+  min-width: 280px;
+  position: relative;
+}
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  font-size: 16px;
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  color: var(--text);
+  padding: 14px 16px 14px 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s;
+}
+.search-input:focus { border-color: rgba(0,200,81,0.5); box-shadow: 0 0 0 3px rgba(0,200,81,0.1); }
+.search-input::placeholder { color: var(--text-3); }
+
+/* 分类 */
+.categories-wrap {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cat-pill {
+  padding: 9px 18px;
+  border-radius: 24px;
+  border: 1px solid var(--border-2);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.cat-pill:hover { border-color: rgba(0,200,81,0.4); color: var(--primary); }
+.cat-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #000;
+}
+
+/* 排序+视图 */
+.view-controls { display: flex; gap: 8px; align-items: center; }
+.sort-select {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  color: var(--text-2);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+.view-btn {
+  width: 40px; height: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-3);
+  font-size: 16px;
+}
+.view-btn.active { background: var(--primary); border-color: var(--primary); color: #000; }
+
+/* 统计条 */
+.products-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border-radius: 10px;
+  border: 1px solid var(--border-2);
+}
+.products-meta-text { font-size: 14px; color: var(--text-2); }
+.products-meta-text strong { color: var(--primary); }
+.stock-summary { display: flex; gap: 16px; }
+.stock-dot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+.dot.green { background: var(--primary); }
+.dot.red { background: var(--red); }
+.dot.orange { background: var(--orange); }
+
+/* 商品网格 */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+.product-grid.list-view {
+  grid-template-columns: 1fr;
+}
+
+/* 商品卡片 */
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  border-color: rgba(0,200,81,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5), var(--glow);
+}
+.list-view .product-card {
+  flex-direction: row;
+  transform: none !important;
+}
+.list-view .product-card:hover { box-shadow: var(--glow); }
+
+.card-img {
+  height: 180px;
+  background: linear-gradient(135deg, var(--dark-3), var(--dark-4));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.list-view .card-img {
+  width: 160px;
+  height: 120px;
+  font-size: 50px;
+}
+.card-img-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0,200,81,0.08) 0%, transparent 70%);
+}
+.card-category-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  color: var(--text-2);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border-2);
+}
+.stock-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.stock-badge.in { background: rgba(0,200,81,0.15); color: var(--primary); border: 1px solid rgba(0,200,81,0.3); }
+.stock-badge.low { background: rgba(255,140,0,0.15); color: var(--orange); border: 1px solid rgba(255,140,0,0.3); }
+.stock-badge.out { background: rgba(255,68,68,0.15); color: var(--red); border: 1px solid rgba(255,68,68,0.3); }
+.stock-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+
+.card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.card-brand { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.card-name { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.3; }
+.card-spec {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.list-view .card-spec { -webkit-line-clamp: 2; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-price { font-size: 24px; font-weight: 800; color: var(--text); }
+.card-price span { font-size: 14px; color: var(--orange); font-weight: 600; }
+.card-actions { display: flex; gap: 8px; }
+.btn-card-detail {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(0,200,81,0.1);
+  color: var(--primary);
+  border: 1px solid rgba(0,200,81,0.2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.btn-card-detail:hover { background: var(--primary); color: #000; }
+.btn-card-wechat {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  color: var(--text-2);
+  border: 1px solid var(--border-2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.btn-card-wechat:hover { background: rgba(255,255,255,0.1); }
+
+.empty-state {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 100px 20px;
+}
+.empty-icon { font-size: 64px; margin-bottom: 16px; }
+.empty-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.empty-desc { color: var(--text-3); font-size: 15px; }
+
+/* ===== 联系区域 ===== */
+.contact-section {
+  padding: 80px 40px;
+  background: var(--dark-2);
+}
+.contact-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, var(--surface), var(--surface-2));
+  border: 1px solid rgba(0,200,81,0.2);
+  border-radius: 24px;
+  padding: 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--glow);
+}
+.contact-inner::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at center, rgba(0,200,81,0.05) 0%, transparent 60%);
+}
+.contact-icon { font-size: 56px; margin-bottom: 20px; }
+.contact-title { font-size: 32px; font-weight: 800; margin-bottom: 12px; }
+.contact-desc { color: var(--text-2); font-size: 16px; line-height: 1.7; margin-bottom: 32px; }
+.contact-wechat-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0,200,81,0.1);
+  border: 2px dashed rgba(0,200,81,0.4);
+  padding: 16px 32px;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 24px;
+}
+.contact-wechat-id:hover { background: rgba(0,200,81,0.15); border-style: solid; }
+.contact-copy-hint { font-size: 13px; color: var(--text-3); margin-bottom: 32px; }
+.contact-hours {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.contact-hour-item { text-align: center; }
+.contact-hour-label { font-size: 12px; color: var(--text-3); margin-bottom: 4px; }
+.contact-hour-val { font-size: 15px; font-weight: 600; color: var(--text); }
+
+/* ===== Footer ===== */
+footer {
+  background: var(--dark-2);
+  border-top: 1px solid var(--border-2);
+  padding: 48px 40px 32px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+.footer-brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-brand-desc { font-size: 14px; color: var(--text-3); line-height: 1.8; margin-bottom: 20px; }
+.footer-col-title { font-size: 13px; font-weight: 700; color: var(--text-2); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { color: var(--text-3); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+.footer-links a:hover { color: var(--primary); }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-bottom-text { font-size: 13px; color: var(--text-3); }
+.admin-entry {
+  font-size: 12px;
+  color: var(--dark-3);
+  cursor: pointer;
+  transition: color 0.2s;
+  user-select: none;
+}
+.admin-entry:hover { color: var(--text-3); }
+
+/* ===== 弹窗 ===== */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.overlay.show { display: flex; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+  animation: slideUp 0.3s ease;
+}
+.modal-header {
+  padding: 24px 28px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-2);
+}
+.modal-header h2 { font-size: 18px; font-weight: 700; }
+.modal-close {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.06);
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: 18px;
+  transition: all 0.2s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.12); color: var(--text); }
+.modal-body { padding: 24px 28px 28px; }
+
+/* 商品详情弹窗 */
+.detail-header { margin-bottom: 20px; }
+.detail-emoji {
+  height: 140px;
+  background: linear-gradient(135deg, var(--dark-3), var(--dark-4));
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.detail-emoji::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0,200,81,0.08) 0%, transparent 70%);
+}
+.detail-name { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+.detail-brand { color: var(--primary); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+.detail-price-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.detail-price { font-size: 32px; font-weight: 800; color: var(--orange); }
+.detail-stock-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.detail-info-item {
+  background: var(--dark-3);
+  border-radius: 10px;
+  padding: 12px;
+}
+.detail-info-label { font-size: 11px; color: var(--text-3); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+.detail-info-val { font-size: 14px; font-weight: 600; }
+.detail-spec-title { font-size: 13px; font-weight: 700; color: var(--text-2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.detail-spec-box {
+  background: var(--dark-3);
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-2);
+  margin-bottom: 16px;
+  border-left: 3px solid var(--primary);
+}
+.detail-remark-box {
+  background: rgba(255,215,0,0.05);
+  border: 1px solid rgba(255,215,0,0.15);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 13px;
+  color: #c8b060;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.btn-consult {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #000;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-consult:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(0,200,81,0.4); }
+
+/* 微信弹窗 */
+.wechat-modal-inner { text-align: center; }
+.wechat-modal-icon { font-size: 64px; margin-bottom: 8px; }
+.wechat-modal-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.wechat-modal-desc { color: var(--text-2); font-size: 14px; margin-bottom: 24px; line-height: 1.6; }
+.wechat-id-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(0,200,81,0.08);
+  border: 2px dashed rgba(0,200,81,0.4);
+  border-radius: 14px;
+  padding: 20px 28px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 12px;
+}
+.wechat-id-display:hover { background: rgba(0,200,81,0.12); }
+.wechat-copy-hint { font-size: 13px; color: var(--text-3); margin-bottom: 24px; }
+.wechat-divider { border: none; border-top: 1px solid var(--border-2); margin: 20px 0; }
+.wechat-hours { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+.wechat-hour { text-align: center; }
+.wechat-hour-label { font-size: 11px; color: var(--text-3); margin-bottom: 4px; }
+.wechat-hour-val { font-size: 14px; font-weight: 600; }
+
+/* 登录弹窗 */
+.login-modal-inner { }
+.login-logo { text-align: center; margin-bottom: 24px; }
+.login-logo-icon {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(0,200,81,0.3);
+}
+.login-title { font-size: 20px; font-weight: 800; }
+.login-subtitle { color: var(--text-3); font-size: 14px; margin-top: 4px; }
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 8px; }
+.form-input {
+  width: 100%;
+  background: var(--dark-3);
+  border: 1px solid var(--border-2);
+  color: var(--text);
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s;
+}
+.form-input:focus { border-color: rgba(0,200,81,0.5); box-shadow: 0 0 0 3px rgba(0,200,81,0.1); }
+.form-input.has-error { border-color: rgba(255,68,68,0.5); }
+.form-error { color: var(--red); font-size: 13px; margin-top: 6px; display: none; }
+.form-error.show { display: block; }
+.btn-login {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #000;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.btn-login:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(0,200,81,0.4); }
+
+/* ===== Toast ===== */
+.toast-container {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  color: var(--text);
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideInRight 0.3s ease;
+  max-width: 320px;
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.toast.success { border-left: 3px solid var(--primary); }
+.toast.error { border-left: 3px solid var(--red); }
+.toast.info { border-left: 3px solid var(--accent); }
+
+/* ===== 加载动画 ===== */
+.loading-skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skeleton-card {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.skeleton-img { height: 180px; }
+.skeleton-body { padding: 20px; }
+.skeleton-line { height: 14px; margin-bottom: 10px; border-radius: 4px; }
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  .navbar { padding: 0 16px; }
+  .nav-center { display: none; }
+  .hero { padding: 100px 20px 60px; }
+  .hero-stats { gap: 24px; }
+  .features { padding: 60px 20px; }
+  .products-section { padding: 60px 20px; }
+  .products-toolbar { flex-direction: column; align-items: stretch; }
+  .categories-wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .product-grid { grid-template-columns: 1fr; }
+  .contact-section { padding: 60px 20px; }
+  .contact-inner { padding: 40px 24px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .detail-info-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo" id="logoBtn">
+    <div class="nav-logo-icon">🐸</div>
+    <div class="nav-logo-text">
+      <div class="nav-logo-name">青蛙电脑</div>
+      <div class="nav-logo-sub">QINGWA COMPUTER</div>
+    </div>
+  </div>
+  <div class="nav-center">
+    <a class="nav-link" href="#products" onclick="scrollTo('products-section')">商品库存</a>
+    <a class="nav-link" href="#contact" onclick="scrollTo('contact-section')">联系我们</a>
+    <a class="nav-link" href="#about">关于我们</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-wechat-btn" onclick="showWechat()">
+      💬 微信咨询
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      实时库存更新 · 专业服务
+    </div>
+    <h1 class="hero-title">
+      <span class="hero-title-main">青蛙电脑</span>
+      <span class="hero-title-sub">意大利专业电脑销售与技术服务</span>
+    </h1>
+    <p class="hero-desc">
+      正品保证，专业配置建议，当日报价<br>
+      笔记本 · 台式机 · 配件 · 维修 · 系统安装
+    </p>
+    <div class="hero-actions">
+      <button class="btn-hero-primary" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">
+        🖥️ 查看所有商品
+      </button>
+      <button class="btn-hero-secondary" onclick="showWechat()">
+        💬 立即咨询
+      </button>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div class="hero-stat"><span class="hero-stat-num" id="statTotal">—</span><div class="hero-stat-label">在售商品</div></div>
+      <div class="hero-stat"><span class="hero-stat-num" id="statInStock">—</span><div class="hero-stat-label">有货商品</div></div>
+      <div class="hero-stat"><span class="hero-stat-num" id="statStock">—</span><div class="hero-stat-label">库存总量</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 特色 -->
+<section class="features" id="about">
+  <div class="section-header">
+    <div class="section-tag">为什么选择我们</div>
+    <h2 class="section-title">专业 · 可靠 · 高效</h2>
+    <p class="section-desc">多年电脑销售与服务经验，为您提供最专业的购机建议</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">✅</div>
+      <div class="feature-title">正品保证</div>
+      <div class="feature-desc">所有商品均为正品，提供完整保修服务，让您购买无忧。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <div class="feature-title">专业咨询</div>
+      <div class="feature-desc">提供一对一专业配置建议，根据您的预算和需求推荐最合适的方案。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔧</div>
+      <div class="feature-title">维修服务</div>
+      <div class="feature-desc">专业维修团队，系统安装、数据恢复、硬件升级，一站式解决。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📦</div>
+      <div class="feature-title">实时库存</div>
+      <div class="feature-desc">库存每日更新，所见即所得，避免缺货等待，随时掌握最新货源。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">快速响应</div>
+      <div class="feature-desc">微信在线客服，快速回复报价，急需电脑的客户优先安排。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <div class="feature-title">本地服务</div>
+      <div class="feature-desc">意大利本地华人团队，语言无障碍，了解本地电脑市场行情。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 商品 -->
+<section class="products-section" id="products-section">
+  <div class="products-container">
+    <div class="section-header">
+      <div class="section-tag">实时库存</div>
+      <h2 class="section-title">所有商品</h2>
+      <p class="section-desc">库存每日更新，有任何问题欢迎微信咨询</p>
+    </div>
+
+    <div class="products-toolbar">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" type="text" placeholder="搜索商品名称、品牌、配置..." oninput="handleSearch(this.value)" id="searchInput"/>
+      </div>
+      <div class="view-controls">
+        <select class="sort-select" onchange="handleSort(this.value)" id="sortSelect">
+          <option value="default">默认排序</option>
+          <option value="price-asc">价格从低到高</option>
+          <option value="price-desc">价格从高到低</option>
+          <option value="stock-desc">库存从多到少</option>
+          <option value="name-asc">名称 A-Z</option>
+        </select>
+        <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="网格视图">⊞</button>
+        <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="列表视图">☰</button>
+      </div>
+    </div>
+
+    <div class="categories-wrap" id="categoriesWrap" style="margin-bottom:24px"></div>
+
+    <div class="products-meta" id="productsMeta"></div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- 联系 -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-icon">💬</div>
+    <h2 class="contact-title">有疑问？直接联系我们</h2>
+    <p class="contact-desc">
+      看中某款商品想要了解更多？需要配置建议？<br>
+      微信扫码或添加下方微信号，专业客服为您解答
+    </p>
+    <div class="contact-wechat-id" onclick="copyWechatId()" id="contactWechatId">
+      📱 yourwechatid
+    </div>
+    <div class="contact-copy-hint" id="contactCopyHint">点击复制微信号</div>
+    <div class="contact-hours">
+      <div class="contact-hour-item">
+        <div class="contact-hour-label">工作日</div>
+        <div class="contact-hour-val">09:00 — 21:00</div>
+      </div>
+      <div class="contact-hour-item">
+        <div class="contact-hour-label">周末</div>
+        <div class="contact-hour-val">10:00 — 20:00</div>
+      </div>
+      <div class="contact-hour-item">
+        <div class="contact-hour-label">紧急咨询</div>
+        <div class="contact-hour-val">微信留言即可</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">🐸 青蛙电脑</div>
+      <div class="footer-brand-desc">
+        专注于意大利华人社区的专业电脑销售与技术服务。<br>
+        提供正品电脑、配件、维修、系统安装等一站式服务。
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">快速导航</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">商品库存</a></li>
+        <li><a href="#contact">联系我们</a></li>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#" onclick="showWechat()">微信咨询</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">商品分类</div>
+      <ul class="footer-links" id="footerCategories"></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2025 青蛙电脑 · 专业电脑销售与服务</div>
+    <div class="admin-entry" id="adminEntry" onclick="showAdminLogin()">⚙</div>
+  </div>
+</footer>
+
+<!-- ===== 商品详情弹窗 ===== -->
+<div class="overlay" id="detailOverlay" onclick="closeOverlayOutside(event,'detailOverlay')">
+  <div class="modal" style="max-width:580px">
+    <div class="modal-header">
+      <h2 id="detailModalTitle">商品详情</h2>
+      <button class="modal-close" onclick="closeOverlay('detailOverlay')">✕</button>
+    </div>
+    <div class="modal-body" id="detailModalBody"></div>
+  </div>
+</div>
+
+<!-- ===== 微信弹窗 ===== -->
+<div class="overlay" id="wechatOverlay" onclick="closeOverlayOutside(event,'wechatOverlay')">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <h2>微信咨询</h2>
+      <button class="modal-close" onclick="closeOverlay('wechatOverlay')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="wechat-modal-inner">
+        <div class="wechat-modal-icon">💬</div>
+        <div class="wechat-modal-title">添加微信，专业咨询</div>
+        <div class="wechat-modal-desc">添加客服微信，获取专业电脑购买建议<br>报价咨询、维修预约均可联系</div>
+        <div class="wechat-id-display" onclick="copyWechatId()">
+          📱 <span id="wechatIdText">yourwechatid</span>
+        </div>
+        <div class="wechat-copy-hint" id="wechatCopyHint">点击上方微信号复制</div>
+        <hr class="wechat-divider">
+        <div class="wechat-hours">
+          <div class="wechat-hour"><div class="wechat-hour-label">工作日</div><div class="wechat-hour-val">09:00—21:00</div></div>
+          <div class="wechat-hour"><div class="wechat-hour-label">周末</div><div class="wechat-hour-val">10:00—20:00</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 登录弹窗 ===== -->
+<div class="overlay" id="loginOverlay" onclick="closeOverlayOutside(event,'loginOverlay')">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <h2>管理员登录</h2>
+      <button class="modal-close" onclick="closeOverlay('loginOverlay')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="login-modal-inner">
+        <div class="login-logo">
+          <div class="login-logo-icon">🐸</div>
+          <div class="login-title">青蛙电脑后台</div>
+          <div class="login-subtitle">请输入管理员密码</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">密码</label>
+          <input type="password" class="form-input" id="loginPwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+          <div class="form-error" id="loginErr">密码错误，请重试</div>
+        </div>
+        <button class="btn-login" onclick="doLogin()">登录后台</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast 容器 -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ===== 配置（改这里）=====
+const WECHAT_ID = 'yourwechatid'
+const ADMIN_PASSWORD = 'qingwa2024'
+const SITE_NAME = '青蛙电脑'
+
+const CATEGORIES_LIST = ['全部', '笔记本', '台式机', '配件', '显示器', '二手', '其他']
+
+const EMOJI_MAP = {
+  '笔记本': '💻',
+  '台式机': '🖥️',
+  '配件': '🖱️',
+  '显示器': '🖥️',
+  '二手': '💻',
+  '其他': '📦'
+}
+
+// ===== 默认数据 =====
+const DEFAULT_PRODUCTS = [
+  { id:1, name:'Apple MacBook Air M3', brand:'Apple', category:'笔记本', price:1299, stock:2, emoji:'💻', spec:'Apple M3芯片 / 8GB统一内存 / 256GB SSD / 13.6寸 Liquid Retina / 18小时续航 / 重量仅1.24kg', remark:'全新未拆封，Apple官方一年保修，颜色：午夜色', updatedAt: Date.now() },
+  { id:2, name:'Dell XPS 15 9530', brand:'Dell', category:'笔记本', price:1799, stock:1, emoji:'💻', spec:'Intel Core i7-13700H / 16GB DDR5 4800MHz / 512GB PCIe NVMe SSD / NVIDIA RTX 4060 8GB / 15.6寸 OLED 3.5K 120Hz', remark:'全新原装，含原装240W充电器及皮质保护套', updatedAt: Date.now() },
+  { id:3, name:'Lenovo ThinkPad X1 Carbon Gen 11', brand:'Lenovo', category:'笔记本', price:1499, stock:3, emoji:'💻', spec:'Intel Core i7-1365U / 32GB LPDDR5 / 1TB SSD / 14寸 2.8K OLED 90Hz / 指纹+面部识别 / 碳纤维机身', remark:'商务首选，全新原装，保修两年', updatedAt: Date.now() },
+  { id:4, name:'Apple Mac Mini M2 Pro', brand:'Apple', category:'台式机', price:1399, stock:2, emoji:'🖥️', spec:'Apple M2 Pro 12核CPU + 19核GPU / 16GB统一内存 / 512GB SSD / 支持双4K显示器 / 支持Wi-Fi 6E', remark:'全新原装，体积小巧性能强悍', updatedAt: Date.now() },
+  { id:5, name:'Samsung Odyssey G7 32寸', brand:'Samsung', category:'显示器', price:599, stock:4, emoji:'🖥️', spec:'32寸 / 2560x1440 QHD / VA曲面面板 / 240Hz / 1ms响应 / HDR600 / G-Sync Compatible', remark:'全新原装，游戏显示器首选', updatedAt: Date.now() },
+  { id:6, name:'Logitech MX Master 3S', brand:'Logitech', category:'配件', price:89, stock:8, emoji:'🖱️', spec:'无线 / 8000 DPI / 7个可自定义按键 / 支持3台设备切换 / USB-C充电 / Windows+Mac通用', remark:'全新原装，内含USB-C充电线', updatedAt: Date.now() },
+  { id:7, name:'ASUS ROG Zephyrus G16', brand:'ASUS', category:'笔记本', price:1999, stock:0, emoji:'💻', spec:'Intel Core i9-14900HX / 32GB DDR5 / 1TB SSD / NVIDIA RTX 4080 12GB / 16寸 QHD+ 240Hz / 银黑配色', remark:'暂时缺货，可联系预订，预计一周内到货', updatedAt: Date.now() },
+  { id:8, name:'HP EliteBook 840 G10', brand:'HP', category:'二手', price:649, stock:1, emoji:'💻', spec:'Intel Core i5-1345U / 16GB DDR5 / 512GB SSD / 14寸 FHD IPS防眩光 / 指纹识别 / LTE可选', remark:'九成新，原公司机，使用约一年，电池健康度92%，无磕碰划痕', updatedAt: Date.now() },
+]
+
+// ===== 状态 =====
+let state = {
+  products: [],
+  currentCategory: '全部',
+  searchKeyword: '',
+  sortBy: 'default',
+  viewMode: 'grid',
+  logoClickCount: 0,
+  logoClickTimer: null,
+  isAdminLoggedIn: false
+}
+
+// ===== 数据 =====
+function loadProducts() {
+  const saved = localStorage.getItem('qingwa_v3_products')
+  state.products = saved ? JSON.parse(saved) : DEFAULT_PRODUCTS
+}
+function persistProducts() {
+  localStorage.setItem('qingwa_v3_products', JSON.stringify(state.products))
+}
+
+// ===== 过滤+排序 =====
+function getFiltered() {
+  let list = [...state.products]
+  if (state.currentCategory !== '全部') list = list.filter(p => p.category === state.currentCategory)
+  if (state.searchKeyword.trim()) {
+    const kw = state.searchKeyword.toLowerCase()
+    list = list.filter(p => p.name.toLowerCase().includes(kw) || p.brand.toLowerCase().includes(kw) || (p.spec||'').toLowerCase().includes(kw))
+  }
+  switch (state.sortBy) {
+    case 'price-asc': list.sort((a,b) => a.price - b.price); break
+    case 'price-desc': list.sort((a,b) => b.price - a.price); break
+    case 'stock-desc': list.sort((a,b) => b.stock - a.stock); break
+    case 'name-asc': list.sort((a,b) => a.name.localeCompare(b.name)); break
+  }
+  return list
+}
+
+// ===== 渲染 =====
+function render() {
+  renderHeroStats()
+  renderCategories()
+  renderMeta()
+  renderGrid()
+  renderFooterCategories()
+}
+
+function renderHeroStats() {
+  const total = state.products.length
+  const inStock = state.products.filter(p => p.stock > 0).length
+  const totalStock = state.products.reduce((s,p) => s + p.stock, 0)
+  document.getElementById('statTotal').textContent = total
+  document.getElementById('statInStock').textContent = inStock
+  document.getElementById('statStock').textContent = totalStock
+}
+
+function renderCategories() {
+  const wrap = document.getElementById('categoriesWrap')
+  wrap.innerHTML = CATEGORIES_LIST.map(c => `
+    <button class="cat-pill ${c === state.currentCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>
+  `).join('')
+}
+
+function renderMeta() {
+  const list = getFiltered()
+  const inStock = list.filter(p => p.stock > 0).length
+  const outStock = list.filter(p => p.stock === 0).length
+  const low = list.filter(p => p.stock > 0 && p.stock <= 2).length
+  document.getElementById('productsMeta').innerHTML = `
+    <div class="products-meta-text">共 <strong>${list.length}</strong> 件商品</div>
+    <div class="stock-summary">
+      <div class="stock-dot"><span class="dot green"></span>有货 ${inStock}</div>
+      <div class="stock-dot"><span class="dot orange"></span>库存紧张 ${low}</div>
+      <div class="stock-dot"><span class="dot red"></span>缺货 ${outStock}</div>
+    </div>
+  `
+}
+
+function getStockBadge(stock) {
+  if (stock === 0) return `<div class="stock-badge out"><span class="stock-badge-dot"></span>缺货</div>`
+  if (stock <= 2) return `<div class="stock-badge low"><span class="stock-badge-dot"></span>仅剩${stock}台</div>`
+  return `<div class="stock-badge in"><span class="stock-badge-dot"></span>有货 ${stock}台</div>`
+}
+
+function renderGrid() {
+  const list = getFiltered()
+  const grid = document.getElementById('productGrid')
+  grid.className = `product-grid ${state.viewMode === 'list' ? 'list-view' : ''}`
+  if (list.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-title">没有找到相关商品</div>
+        <div class="empty-desc">试试其他关键词，或清除筛选条件</div>
+      </div>`
+    return
+  }
+  grid.innerHTML = list.map(p => `
+    <div class="product-card" onclick="showDetail(${p.id})">
+      <div class="card-img">
+        <div class="card-img-glow"></div>
+        <span>${p.emoji || EMOJI_MAP[p.category] || '💻'}</span>
+        <div class="card-category-badge">${p.category}</div>
+        ${getStockBadge(p.stock)}
+      </div>
+      <div class="card-body">
+        <div class="card-brand">${p.brand}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-spec">${p.spec || '暂无配置信息'}</div>
+        <div class="card-footer">
+          <div class="card-price"><span>€</span>${p.price.toLocaleString()}</div>
+          <div class="card-actions">
+            <button class="btn-card-detail" onclick="event.stopPropagation();showDetail(${p.id})">详情</button>
+            <button class="btn-card-wechat" onclick="event.stopPropagation();showWechat()">咨询</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('')
+}
+
+function renderFooterCategories() {
+  const cats = CATEGORIES_LIST.filter(c => c !== '全部')
+  document.getElementById('footerCategories').innerHTML = cats.map(c =>
+    `<li><a href="#" onclick="setCategory('${c}');document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">${c}</a></li>`
+  ).join('')
+}
+
+// ===== 事件处理 =====
+function setCategory(cat) { state.currentCategory = cat; renderCategories(); renderMeta(); renderGrid(); }
+function handleSearch(val) { state.searchKeyword = val; renderMeta(); renderGrid(); }
+function handleSort(val) { state.sortBy = val; renderGrid(); }
+function setView(mode) {
+  state.viewMode = mode
+  document.getElementById('gridViewBtn').className = `view-btn ${mode==='grid'?'active':''}`
+  document.getElementById('listViewBtn').className = `view-btn ${mode==='list'?'active':''}`
+  renderGrid()
+}
+
+// ===== 商品详情 =====
+function showDetail(id) {
+  const p = state.products.find(x => x.id === id)
+  if (!p) return
+  document.getElementById('detailModalTitle').textContent = p.name
+  const stockClass = p.stock === 0 ? 'out-stock' : p.stock <= 2 ? 'low' : 'in-stock'
+  const stockColor = p.stock === 0 ? 'rgba(255,68,68,0.15)' : p.stock <= 2 ? 'rgba(255,140,0,0.15)' : 'rgba(0,200,81,0.15)'
+  const stockTxt = p.stock === 0 ? '暂时缺货' : p.stock <= 2 ? `仅剩 ${p.stock} 台` : `有货（${p.stock} 台）`
+  const stockFg = p.stock === 0 ? '#ff4444' : p.stock <= 2 ? '#ff8c00' : '#00c851'
+  const updated = p.updatedAt ? new Date(p.updatedAt).toLocaleDateString('zh-CN') : '—'
+  document.getElementById('detailModalBody').innerHTML = `
+    <div class="detail-emoji">${p.emoji || EMOJI_MAP[p.category] || '💻'}</div>
+    <div class="detail-brand">${p.brand} · ${p.category}</div>
+    <div class="detail-name">${p.name}</div>
+    <div class="detail-price-row">
+      <div class="detail-price">€${p.price.toLocaleString()}</div>
+      <div class="detail-stock-tag" style="background:${stockColor};color:${stockFg};border:1px solid ${stockFg}40">
+        <span style="width:8px;height:8px;border-radius:50%;background:${stockFg};display:inline-block"></span>
+        ${stockTxt}
+      </div>
+    </div>
+    <div class="detail-info-grid">
+      <div class="detail-info-item"><div class="detail-info-label">品牌</div><div class="detail-info-val">${p.brand}</div></div>
+      <div class="detail-info-item"><div class="detail-info-label">分类</div><div class="detail-info-val">${p.category}</div></div>
+      <div class="detail-info-item"><div class="detail-info-label">库存</div><div class="detail-info-val">${p.stock} 台</div></div>
+      <div class="detail-info-item"><div class="detail-info-label">更新日期</div><div class="detail-info-val">${updated}</div></div>
+    </div>
+    <div class="detail-spec-title">配置详情</div>
+    <div class="detail-spec-box">${(p.spec||'暂无配置信息').split('/').map(s=>s.trim()).join('<br>')}</div>
+    ${p.remark ? `<div class="detail-remark-box">📝 ${p.remark}</div>` : ''}
+    <button class="btn-consult" onclick="closeOverlay('detailOverlay');showWechat()">💬 加微信咨询这款商品</button>
+  `
+  openOverlay('detailOverlay')
+}
+
+// ===== 微信 =====
+function showWechat() {
+  document.getElementById('wechatIdText').textContent = WECHAT_ID
+  document.getElementById('wechatCopyHint').textContent = '点击上方微信号复制'
+  document.getElementById('wechatCopyHint').style.color = 'var(--text-3)'
+  openOverlay('wechatOverlay')
+}
+
+function copyWechatId() {
+  navigator.clipboard.writeText(WECHAT_ID).then(() => {
+    const hints = ['wechatCopyHint', 'contactCopyHint']
+    hints.forEach(id => {
+      const el = document.getElementById(id)
+      if (el) { el.textContent = '✅ 已复制到剪贴板！'; el.style.color = 'var(--primary)' }
+    })
+    toast('微信号已复制', 'success')
+  }).catch(() => {
+    toast('请手动复制：' + WECHAT_ID, 'info')
+  })
+}
+
+// ===== 弹窗 =====
+function openOverlay(id) { document.getElementById(id).classList.add('show') }
+function closeOverlay(id) { document.getElementById(id).classList.remove('show') }
+function closeOverlayOutside(e, id) { if (e.target.id === id) closeOverlay(id) }
+
+// ===== 后台登录 =====
+function showAdminLogin() {
+  document.getElementById('loginPwd').value = ''
+  document.getElementById('loginErr').classList.remove('show')
+  document.getElementById('loginPwd').classList.remove('has-error')
+  openOverlay('loginOverlay')
+  setTimeout(() => document.getElementById('loginPwd').focus(), 200)
+}
+
+function doLogin() {
+  const pwd = document.getElementById('loginPwd').value
+  if (pwd === ADMIN_PASSWORD) {
+    closeOverlay('loginOverlay')
+    state.isAdminLoggedIn = true
+    openAdminPanel()
+  } else {
+    document.getElementById('loginErr').classList.add('show')
+    document.getElementById('loginPwd').classList.add('has-error')
+    document.getElementById('loginPwd').value = ''
+    setTimeout(() => document.getElementById('loginPwd').classList.remove('has-error'), 800)
+  }
+}
+
+// ===== Toast =====
+function toast(msg, type = 'info') {
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' }
+  const el = document.createElement('div')
+  el.className = `toast ${type}`
+  el.innerHTML = `<span>${icons[type]}</span><span>${msg}</span>`
+  document.getElementById('toastContainer').appendChild(el)
+  setTimeout(() => el.remove(), 3000)
+}
+
+// ===== Logo 点击5次 =====
+function setupLogoClick() {
+  document.getElementById('logoBtn').addEventListener('click', () => {
+    state.logoClickCount++
+    clearTimeout(state.logoClickTimer)
+    state.logoClickTimer = setTimeout(() => state.logoClickCount = 0, 2000)
+    if (state.logoClickCount >= 5) { state.logoClickCount = 0; showAdminLogin() }
+  })
+}
+
+// ===== 导航栏滚动效果 =====
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40)
+})
+
+// ===== 初始化 =====
+window.onload = function() {
+  loadProducts()
+  render()
+  setupLogoClick()
+  document.getElementById('wechatIdText').textContent = WECHAT_ID
+  document.getElementById('contactWechatId').innerHTML = `📱 ${WECHAT_ID}`
+}
+
+// ===== 后台面板（内嵌）=====
+function openAdminPanel() {
+  // 动态创建后台面板
+  if (document.getElementById('adminPanelEl')) {
+    document.getElementById('adminPanelEl').remove()
+  }
+  const panel = document.createElement('div')
+  panel.id = 'adminPanelEl'
+  panel.style.cssText = 'position:fixed;inset:0;z-index:3000;overflow-y:auto;font-family:Inter,-apple-system,sans-serif'
+  panel.innerHTML = adminPanelHTML()
+  document.body.appendChild(panel)
+  renderAdminTable()
+}
+
+function adminPanelHTML() {
+  return `
+  <style>
+    #adminPanelEl { background: #0a0f0a; color: #f0f4f0; }
+    .ap-nav { background:#111811; border-bottom:1px solid rgba(0,200,81,0.15); padding:0 32px; height:64px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10; }
+    .ap-nav-left { display:flex; align-items:center; gap:12px; font-size:18px; font-weight:800; }
+    .ap-nav-right { display:flex; gap:10px; }
+    .ap-btn { padding:9px 20px; border-radius:10px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; border:none; transition:all 0.2s; }
+    .ap-btn-primary { background:linear-gradient(135deg,#00c851,#00e676); color:#000; box-shadow:0 4px 15px rgba(0,200,81,0.3); }
+    .ap-btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(0,200,81,0.5); }
+    .ap-btn-ghost { background:rgba(255,255,255,0.05); color:#9ab09a; border:1px solid rgba(255,255,255,0.1); }
+    .ap-btn-ghost:hover { background:rgba(255,255,255,0.1); }
+    .ap-main { max-width:1200px; margin:0 auto; padding:32px 24px; }
+    .ap-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:32px; }
+    .ap-stat { background:#1a221a; border:1px solid rgba(0,200,81,0.1); border-radius:14px; padding:24px; }
+    .ap-stat-num { font-size:32px; font-weight:800; color:#00c851; }
+    .ap-stat-label { font-size:13px; color:#6a8a6a; margin-top:4px; }
+    .ap-table-wrap { background:#1a221a; border:1px solid rgba(255,255,255,0.06); border-radius:14px; overflow:hidden; }
+    .ap-table-header { padding:20px 24px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center; }
+    .ap-table-header-title { font-size:16px; font-weight:700; }
+    .ap-search { background:#111811; border:1px solid rgba(255,255,255,0.08); color:#f0f4f0; padding:9px 14px; border-radius:8px; font-size:13px; font-family:inherit; outline:none; width:240px; }
+    table { width:100%; border-collapse:collapse; }
+    th { background:#111811; padding:12px 16px; text-align:left; font-size:11px; color:#6a8a6a; font-weight:700; text-transform:uppercase; letter-spacing:1px; }
+    td { padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.04); font-size:14px; vertical-align:middle; }
+    tr:last-child td { border-bottom:none; }
+    tr:hover td { background:rgba(0,200,81,0.03); }
+    .ap-tag { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+    .ap-tag.in { background:rgba(0,200,81,0.1); color:#00c851; }
+    .ap-tag.low { background:rgba(255,140,0,0.1); color:#ff8c00; }
+    .ap-tag.out { background:rgba(255,68,68,0.1); color:#ff4444; }
+    .ap-actions { display:flex; gap:6px; }
+    .ap-action-btn { padding:6px 12px; border-radius:7px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; border:none; transition:all 0.2s; }
+    .ap-edit { background:rgba(59,130,246,0.1); color:#60a5fa; }
+    .ap-edit:hover { background:#3b82f6; color:white; }
+    .ap-stock-btn { background:rgba(0,200,81,0.1); color:#00c851; }
+    .ap-stock-btn:hover { background:#00c851; color:#000; }
+    .ap-del { background:rgba(255,68,68,0.1); color:#ff4444; }
+    .ap-del:hover { background:#ff4444; color:white; }
+    /* 编辑弹窗 */
+    .ap-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(8px); z-index:100; align-items:center; justify-content:center; padding:20px; }
+    .ap-overlay.show { display:flex; }
+    .ap-modal { background:#1e271e; border:1px solid rgba(0,200,81,0.15); border-radius:20px; width:100%; max-width:600px; max-height:90vh; overflow-y:auto; box-shadow:0 30px 80px rgba(0,0,0,0.8); }
+    .ap-modal-header { padding:24px 28px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; background:#1e271e; z-index:1; }
+    .ap-modal-header h2 { font-size:18px; font-weight:700; }
+    .ap-modal-close { background:rgba(255,255,255,0.06); border:none; color:#9ab09a; width:32px; height:32px; border-radius:8px; cursor:pointer; font-size:18px; display:flex; align-items:center; justify-content:center; }
+    .ap-modal-body { padding:24px 28px 28px; }
+    .ap-form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .ap-form-group { margin-bottom:16px; }
+    .ap-form-label { display:block; font-size:12px; font-weight:700; color:#6a8a6a; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px; }
+    .ap-form-control { width:100%; background:#111811; border:1px solid rgba(255,255,255,0.08); color:#f0f4f0; padding:12px 14px; border-radius:10px; font-size:14px; font-family:inherit; outline:none; transition:all 0.2s; }
+    .ap-form-control:focus { border-color:rgba(0,200,81,0.5); box-shadow:0 0 0 3px rgba(0,200,81,0.1); }
+    textarea.ap-form-control { resize:vertical; min-height:90px; }
+    select.ap-form-control { cursor:pointer; }
+    .ap-form-footer { display:flex; gap:10px; margin-top:20px; }
+    .ap-btn-cancel { flex:1; background:rgba(255,255,255,0.05); color:#9ab09a; border:none; padding:13px; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; }
+    .ap-btn-save { flex:2; background:linear-gradient(135deg,#00c851,#00e676); color:#000; border:none; padding:13px; border-radius:10px; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; }
+    .ap-btn-save:hover { box-shadow:0 4px 20px rgba(0,200,81,0.4); }
+    /* 快速改库存 */
+    .ap-stock-control { display:flex; align-items:center; gap:0; border:1px solid rgba(255,255,255,0.1); border-radius:10px; overflow:hidden; margin-top:12px; }
+    .ap-stock-control button { background:#111811; border:none; color:#f0f4f0; width:44px; height:44px; font-size:20px; cursor:pointer; transition:background 0.2s; }
+    .ap-stock-control button:hover { background:rgba(0,200,81,0.1); color:#00c851; }
+    .ap-stock-control input { flex:1; background:transparent; border:none; border-left:1px solid rgba(255,255,255,0.08); border-right:1px solid rgba(255,255,255,0.08); color:#f0f4f0; text-align:center; font-size:20px; font-weight:800; padding:8px; outline:none; font-family:inherit; }
+    @media(max-width:600px){ .ap-form-row{grid-template-columns:1fr;} .ap-nav{padding:0 16px;} th:nth-child(4),td:nth-child(4){display:none;} }
+  </style>
+  <div class="ap-nav">
+    <div class="ap-nav-left">🐸 <span>青蛙电脑 · 后台管理</span></div>
+    <div class="ap-nav-right">
+      <button class="ap-btn ap-btn-primary" onclick="apOpenEdit(null)">+ 添加商品</button>
+      <button class="ap-btn ap-btn-ghost" onclick="apLogout()">退出后台</button>
+    </div>
+  </div>
+  <div class="ap-main">
+    <div class="ap-stats" id="apStats"></div>
+    <div class="ap-table-wrap">
+      <div class="ap-table-header">
+        <div class="ap-table-header-title">商品库存列表</div>
+        <input class="ap-search" placeholder="搜索商品..." oninput="apFilter(this.value)" id="apSearchInput">
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>商品</th>
+              <th>分类</th>
+              <th>价格</th>
+              <th>配置摘要</th>
+              <th>库存</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="apTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 编辑弹窗 -->
+  <div class="ap-overlay" id="apEditOverlay" onclick="if(event.target.id==='apEditOverlay')closeApOverlay('apEditOverlay')">
+    <div class="ap-modal">
+      <div class="ap-modal-header">
+        <h2 id="apEditTitle">添加商品</h2>
+        <button class="ap-modal-close" onclick="closeApOverlay('apEditOverlay')">✕</button>
+      </div>
+      <div class="ap-modal-body">
+        <input type="hidden" id="apEditId">
+        <div class="ap-form-row">
+          <div class="ap-form-group">
+            <label class="ap-form-label">商品名称 *</label>
+            <input type="text" class="ap-form-control" id="apName" placeholder="如：MacBook Air M3">
+          </div>
+          <div class="ap-form-group">
+            <label class="ap-form-label">品牌 *</label>
+            <input type="text" class="ap-form-control" id="apBrand" placeholder="如：Apple、Dell、联想">
+          </div>
+        </div>
+        <div class="ap-form-row">
+          <div class="ap-form-group">
+            <label class="ap-form-label">分类</label>
+            <select class="ap-form-control" id="apCategory">
+              ${CATEGORIES_LIST.filter(c=>c!=='全部').map(c=>`<option value="${c}">${c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="ap-form-group">
+            <label class="ap-form-label">图标 Emoji</label>
+            <input type="text" class="ap-form-control" id="apEmoji" placeholder="💻 🖥️ 🖱️ ⌨️">
+          </div>
+        </div>
+        <div class="ap-form-row">
+          <div class="ap-form-group">
+            <label class="ap-form-label">价格（€）*</label>
+            <input type="number" class="ap-form-control" id="apPrice" placeholder="0" min="0">
+          </div>
+          <div class="ap-form-group">
+            <label class="ap-form-label">库存数量 *</label>
+            <input type="number" class="ap-form-control" id="apStock" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="ap-form-group">
+          <label class="ap-form-label">配置详情</label>
+          <textarea class="ap-form-control" id="apSpec" placeholder="CPU / 内存 / 硬盘 / 显卡 / 屏幕等，用 / 分隔"></textarea>
+        </div>
+        <div class="ap-form-group">
+          <label class="ap-form-label">备注</label>
+          <textarea class="ap-form-control" id="apRemark" placeholder="成色、保修、附件、特别说明..."></textarea>
+        </div>
+        <div class="ap-form-footer">
+          <button class="ap-btn-cancel" onclick="closeApOverlay('apEditOverlay')">取消</button>
+          <button class="ap-btn-save" onclick="apSaveProduct()">💾 保存商品</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 快速库存弹窗 -->
+  <div class="ap-overlay" id="apStockOverlay" onclick="if(event.target.id==='apStockOverlay')closeApOverlay('apStockOverlay')">
+    <div class="ap-modal" style="max-width:380px">
+      <div class="ap-modal-header">
+        <h2>快速更新库存</h2>
+        <button class="ap-modal-close" onclick="closeApOverlay('apStockOverlay')">✕</button>
+      </div>
+      <div class="ap-modal-body">
+        <div style="font-weight:700;font-size:16px;margin-bottom:6px" id="apStockName"></div>
+        <div style="font-size:13px;color:#6a8a6a;margin-bottom:20px">当前库存：<span id="apCurStock" style="color:#00c851;font-weight:700"></span> 台</div>
+        <label class="ap-form-label">新库存数量</label>
+        <div class="ap-stock-control">
+          <button onclick="apStockDelta(-1)">−</button>
+          <input type="number" id="apNewStock" value="0" min="0">
+          <button onclick="apStockDelta(1)">+</button>
+        </div>
+        <div class="ap-form-footer">
+          <button class="ap-btn-cancel" onclick="closeApOverlay('apStockOverlay')">取消</button>
+          <button class="ap-btn-save" onclick="apSaveStock()">✅ 确认更新</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  `
+}
+
+// ===== 后台逻辑 =====
+let apFilter_kw = ''
+let apStockEditId = null
+
+function renderAdminStats() {
+  const p = state.products
+  const total = p.length, inStock = p.filter(x=>x.stock>0).length
+  const outStock = p.filter(x=>x.stock===0).length, low = p.filter(x=>x.stock>0&&x.stock<=2).length
+  const totalStock = p.reduce((s,x)=>s+x.stock,0)
+  document.getElementById('apStats').innerHTML = `
+    <div class="ap-stat"><div class="ap-stat-num">${total}</div><div class="ap-stat-label">商品总数</div></div>
+    <div class="ap-stat"><div class="ap-stat-num" style="color:#00c851">${inStock}</div><div class="ap-stat-label">有货商品</div></div>
+    <div class="ap-stat"><div class="ap-stat-num" style="color:#ff8c00">${low}</div><div class="ap-stat-label">库存紧张（≤2台）</div></div>
+    <div class="ap-stat"><div class="ap-stat-num" style="color:#ff4444">${outStock}</div><div class="ap-stat-label">缺货商品</div></div>
+    <div class="ap-stat"><div class="ap-stat-num">${totalStock}</div><div class="ap-stat-label">总库存台数</div></div>
+  `
+}
+
+function renderAdminTable() {
+  renderAdminStats()
+  let list = state.products
+  if (apFilter_kw) {
+    const kw = apFilter_kw.toLowerCase()
+    list = list.filter(p => p.name.toLowerCase().includes(kw) || p.brand.toLowerCase().includes(kw))
+  }
+  const tbody = document.getElementById('apTableBody')
+  if (!tbody) return
+  tbody.innerHTML = list.map(p => {
+    const tagClass = p.stock === 0 ? 'out' : p.stock <= 2 ? 'low' : 'in'
+    const tagText = p.stock === 0 ? '缺货' : p.stock <= 2 ? `仅${p.stock}台` : `${p.stock}台`
+    return `
+      <tr>
+        <td><div style="font-weight:700;font-size:14px">${p.emoji||'💻'} ${p.name}</div><div style="font-size:11px;color:#6a8a6a;margin-top:2px">${p.brand}</div></td>
+        <td><span style="font-size:12px;color:#9ab09a">${p.category}</span></td>
+        <td><span style="font-weight:700;color:#ff8c00">€${p.price.toLocaleString()}</span></td>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#6a8a6a">${(p.spec||'').split('/')[0]}</td>
+        <td><span class="ap-tag ${tagClass}">${tagText}</span></td>
+        <td>
+          <div class="ap-actions">
+            <button class="ap-action-btn ap-edit" onclick="apOpenEdit(${p.id})">编辑</button>
+            <button class="ap-action-btn ap-stock-btn" onclick="apOpenStock(${p.id})">库存</button>
+            <button class="ap-action-btn ap-del" onclick="apDelete(${p.id})">删除</button>
+          </div>
+        </td>
+      </tr>`
+  }).join('')
+}
+
+function apFilter(val) { apFilter_kw = val; renderAdminTable(); }
+
+function apOpenEdit(id) {
+  document.getElementById('apEditId').value = id || ''
+  if (id === null) {
+    document.getElementById('apEditTitle').textContent = '添加商品'
+    ;['apName','apBrand','apEmoji','apSpec','apRemark'].forEach(f => document.getElementById(f).value = '')
+    document.getElementById('apPrice').value = ''
+    document.getElementById('apStock').value = ''
+    document.getElementById('apCategory').value = '笔记本'
+    document.getElementById('apEmoji').value = '💻'
+  } else {
+    const p = state.products.find(x=>x.id===id)
+    document.getElementById('apEditTitle').textContent = '编辑商品'
+    document.getElementById('apName').value = p.name
+    document.getElementById('apBrand').value = p.brand
+    document.getElementById('apCategory').value = p.category
+    document.getElementById('apEmoji').value = p.emoji||'💻'
+    document.getElementById('apPrice').value = p.price
+    document.getElementById('apStock').value = p.stock
+    document.getElementById('apSpec').value = p.spec||''
+    document.getElementById('apRemark').value = p.remark||''
+  }
+  document.getElementById('apEditOverlay').classList.add('show')
+}
+
+function apSaveProduct() {
+  const name = document.getElementById('apName').value.trim()
+  const brand = document.getElementById('apBrand').value.trim()
+  const price = parseFloat(document.getElementById('apPrice').value)
+  const stock = parseInt(document.getElementById('apStock').value)
+  if (!name || !brand || isNaN(price) || isNaN(stock)) { toast('请填写所有必填项','error'); return }
+  const data = {
+    name, brand,
+    category: document.getElementById('apCategory').value,
+    emoji: document.getElementById('apEmoji').value||'💻',
+    price, stock,
+    spec: document.getElementById('apSpec').value.trim(),
+    remark: document.getElementById('apRemark').value.trim(),
+    updatedAt: Date.now()
+  }
+  const idVal = document.getElementById('apEditId').value
+  if (idVal) {
+    const idx = state.products.findIndex(p=>p.id===parseInt(idVal))
+    state.products[idx] = { ...state.products[idx], ...data }
+    toast('商品已更新','success')
+  } else {
+    const newId = state.products.length ? Math.max(...state.products.map(p=>p.id))+1 : 1
+    state.products.push({ id:newId, ...data })
+    toast('商品已添加','success')
+  }
+  persistProducts()
+  closeApOverlay('apEditOverlay')
+  renderAdminTable()
+  render()
+}
+
+function apDelete(id) {
+  const p = state.products.find(x=>x.id===id)
+  if (!confirm(`确认删除「${p.name}」？`)) return
+  state.products = state.products.filter(x=>x.id!==id)
+  persistProducts()
+  renderAdminTable()
+  render()
+  toast('已删除','info')
+}
+
+function apOpenStock(id) {
+  const p = state.products.find(x=>x.id===id)
+  apStockEditId = id
+  document.getElementById('apStockName').textContent = p.name
+  document.getElementById('apCurStock').textContent = p.stock
+  document.getElementById('apNewStock').value = p.stock
+  document.getElementById('apStockOverlay').classList.add('show')
+}
+
+function apStockDelta(d) {
+  const input = document.getElementById('apNewStock')
+  input.value = Math.max(0, parseInt(input.value||0)+d)
+}
+
+function apSaveStock() {
+  const val = parseInt(document.getElementById('apNewStock').value)
+  if (isNaN(val)||val<0) { toast('请输入正确数量','error'); return }
+  const idx = state.products.findIndex(p=>p.id===apStockEditId)
+  state.products[idx].stock = val
+  state.products[idx].updatedAt = Date.now()
+  persistProducts()
+  closeApOverlay('apStockOverlay')
+  renderAdminTable()
+  render()
+  toast(`库存已更新为 ${val} 台`,'success')
+}
+
+function closeApOverlay(id) { document.getElementById(id).classList.remove('show') }
+
+function apLogout() {
+  if (confirm('确认退出后台？')) {
+    document.getElementById('adminPanelEl').remove()
+    state.isAdminLoggedIn = false
+    toast('已退出后台','info')
+  }
+}
+</script>
+</body>
+</html>
